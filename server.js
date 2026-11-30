@@ -2,7 +2,7 @@ import 'dotenv/config';
 import express from "express";
 
 const app = express();
-const PORT = 3000;
+const PORT = process.env.PORT || 3000;
 import pool from './db.js';
 import cors from 'cors';
 import authRoutes from './routes/auth.js';
@@ -11,7 +11,7 @@ app.use(express.json());
 
 // Allow the React (Vite) frontend to call this API, including the Authorization header
 app.use(cors({
-  origin: 'http://localhost:5173',
+  origin: process.env.FRONTEND_URL || 'http://localhost:5173',
   methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
   allowedHeaders: ['Content-Type', 'Authorization']
 }));
@@ -378,6 +378,9 @@ app.use((err, req, res, next) => {
 
   console.error(err);
 
+
+
+
   res.status(500).json({
     error: "Internal server error"
   });
@@ -385,12 +388,6 @@ app.use((err, req, res, next) => {
 
 // Start the server
 // Start the server
-app.listen(PORT, (err) => {
-  if (err) {
-    console.error('Failed to start server:', err.message);
-    process.exit(1);
-  }
-  console.log(
-    `Travel Destination API running at http://localhost:${PORT}`
-  );
+app.listen(PORT, '0.0.0.0', () => {
+  console.log(`Travel Destination API running on port ${PORT}`);
 });
